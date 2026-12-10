@@ -4,12 +4,13 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 
 class UserCrudController extends AbstractCrudController
 {
@@ -44,6 +45,12 @@ class UserCrudController extends AbstractCrudController
                 ->setUploadDir('public/uploads/images/')
                 ->hideOnIndex()
                 ->setUploadedFileNamePattern('[uuid].[extension]'),
+                AssociationField::new('profilIcon', 'Icon de profil')
+                ->renderAsEmbeddedForm(
+                    ProfilIconCrudController::class,
+                    'create_profilIcon_inside_an_user',
+                    'edit_profilIcon_inside_an_user'
+                ),
         ];
     }
 }
